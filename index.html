@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://ddragon.leagueoflegends.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --panel:#111316; --line:#24272c; --line2:#34383f;
+  --gold:#c8aa6e; --gold-hi:#efe2c1; --ink:#eceae4; --mute:#8b8d93; --teal:#0ac8b9;
+  --serif:Marcellus,"Times New Roman",serif; --sans:"DM Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.65,0,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:15px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+
+/* ---------- card ---------- */
+.stage{min-height:100svh;display:grid;place-items:center;padding:32px 20px;perspective:2000px;position:relative;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.card{position:relative;width:min(380px,86vw);aspect-ratio:5/7}
+.inside,.cover{position:absolute;inset:0;border-radius:4px}
+.inside{background:var(--panel);border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:space-between;padding:36px 30px 30px;
+  box-shadow:0 40px 80px -20px #000,0 0 0 1px #000}
+.inside::before{content:"";position:absolute;inset:8px;border:1px solid #c8aa6e33;border-radius:2px;pointer-events:none}
+.inside > *{opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.open .inside > *{opacity:1;transform:none}
+.open .inside > :nth-child(1){transition-delay:.55s}.open .inside > :nth-child(2){transition-delay:.7s}.open .inside > :nth-child(3){transition-delay:.85s}
+.inside h1{font:400 clamp(34px,9vw,44px)/1.02 var(--serif);margin:14px 0 18px;color:var(--gold-hi)}
+.inside p{margin:0 0 12px;color:#c3c2bd}
+.inside .sig{font-family:var(--serif);color:var(--gold);font-size:17px;margin-top:6px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--gold);background:transparent;color:var(--gold-hi);
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:background .3s,color .3s;position:relative}
+.cta:hover{background:var(--gold);color:#0a0b0d}
+.cta.solid{background:var(--gold);color:#0a0b0d}.cta.solid:hover{background:var(--gold-hi)}
+.cta.quiet{border-color:var(--line2);color:var(--mute)}.cta.quiet:hover{background:#1b1e22;color:var(--ink)}
+.cta svg{width:14px;height:14px}
+
+.cover{transform-origin:left center;transform-style:preserve-3d;transition:transform 1.4s var(--ease),opacity .5s 1s;z-index:2}
+.open .cover{transform:rotateY(-115deg);opacity:0;pointer-events:none}
+.front{position:absolute;inset:0;border-radius:4px;overflow:hidden;backface-visibility:hidden;background:#15171a;border:1px solid #3b3326;box-shadow:0 40px 80px -20px #000}
+.strips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.strips span{background-size:cover;background-position:center;filter:grayscale(.55) brightness(.55) contrast(1.05);transition:filter 1.2s var(--ease)}
+.card:hover .strips span{filter:grayscale(.2) brightness(.62)}
+.strips span + span{border-left:1px solid #0a0b0daa}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a0b0d55 0%,transparent 35%,#0a0b0de6 78%)}
+.front .t{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:28px}
+.front h2{font:400 clamp(38px,11vw,52px)/.98 var(--serif);margin:10px 0 18px;
+  background:linear-gradient(100deg,#a8884f 0%,#f3e7c6 35%,#c8aa6e 55%,#f8eed4 70%,#9c7c45 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite}
+@keyframes foil{50%{background-position:100% 0}}
+.front .hint{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.front .hint i{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.front .seal{position:absolute;top:22px;right:22px;z-index:1;width:42px;height:42px;border:1px solid var(--gold);transform:rotate(45deg);display:grid;place-items:center}
+.front .seal b{transform:rotate(-45deg);font:400 14px var(--serif);color:var(--gold-hi)}
+.opener{all:unset;position:absolute;inset:0;z-index:3;cursor:pointer;border-radius:4px}
+.opener:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+.open .opener{display:none}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+
+/* ---------- shop ---------- */
+.shop{display:none;max-width:1280px;margin:0 auto;padding:72px max(4vw,18px) 96px}
+.shop.on{display:block}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.head h2{font:400 clamp(40px,7vw,72px)/.95 var(--serif);margin:10px 0 0;color:var(--gold-hi)}
+.head p{margin:0;color:var(--mute);max-width:36ch}
+.champs{display:flex;gap:6px;overflow-x:auto;padding:18px 0;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 78%,#0a0b0d00);scrollbar-width:none}
+.champs::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 5px;border:1px solid var(--line);background:var(--panel);border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);transition:border-color .25s,color .25s}
+.chip img,.chip .all{width:34px;height:34px;border-radius:50%;object-fit:cover;filter:grayscale(.8);transition:filter .25s;flex:none}
+.chip .all{display:grid;place-items:center;border:1px solid var(--line2);font:400 12px var(--serif);color:var(--gold)}
+.chip small{color:#5d6066;font-weight:400}
+.chip:hover{color:var(--ink);border-color:var(--line2)}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi)}
+.chip[aria-pressed=true] img{filter:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin-top:8px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.cell{position:relative;opacity:0;transform:translateY(12px);animation:in .6s var(--ease) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.skin{display:block;width:100%;padding:0;border:0;background:#15171a;position:relative;aspect-ratio:308/560;overflow:hidden;border-radius:3px;text-align:left}
+.skin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s;filter:brightness(.9)}
+.skin::after{content:"";position:absolute;inset:0;border:1px solid #ffffff14;border-radius:3px;transition:border-color .4s;pointer-events:none}
+.skin .lab{position:absolute;left:0;right:0;bottom:0;padding:56px 14px 14px;background:linear-gradient(transparent,#0a0b0df2 70%)}
+.skin .nm{font:400 16px/1.2 var(--serif);color:var(--ink);display:block}
+.skin .ch{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:block;margin-top:5px}
+.skin .bar{position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.skin:hover img,.skin:focus-visible img{transform:scale(1.06);filter:brightness(1)}
+.skin:hover::after{border-color:#c8aa6e88}
+.skin:hover .bar,.skin:focus-visible .bar{transform:scaleX(1)}
+.play{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:#0a0b0d99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff2a;color:#fff;transition:background .25s,border-color .25s,opacity .3s}
+.play svg{width:12px;height:12px;margin-left:2px}
+.play:hover{background:var(--gold);border-color:var(--gold);color:#0a0b0d}
+@media(hover:hover){.play{opacity:0}.cell:hover .play,.play:focus-visible{opacity:1}}
+.legal{margin-top:48px;color:#55585e;font-size:12px}
+
+/* ---------- viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:20;display:none;background:#000}
+.viewer.on{display:block;animation:fade .45s var(--ease)}
+@keyframes fade{from{opacity:0}}
+.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}}
+.viewer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000c 0%,#0006 45%,transparent 70%),linear-gradient(transparent 50%,#000d)}
+.vtext{position:absolute;left:0;bottom:0;z-index:1;padding:0 max(5vw,20px) max(5vh,28px);max-width:760px}
+.vtext h3{font:400 clamp(38px,7vw,80px)/.98 var(--serif);margin:10px 0 26px;color:#fff;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.close{position:absolute;top:18px;right:18px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff33;background:#0006;backdrop-filter:blur(8px);display:grid;place-items:center}
+.close:hover{border-color:#fff}
+.back{position:absolute;top:18px;left:max(5vw,20px);z-index:2;height:46px;display:flex;align-items:center;gap:10px;padding:0 18px 0 14px;border-radius:999px;border:1px solid #ffffff33;background:#0008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;transition:border-color .25s,background .25s}
+.back:hover{border-color:var(--gold);background:#000a}
+.back svg{width:16px;height:16px}
+.close svg{width:14px;height:14px}
+@media(max-width:600px){.viewer img{object-position:62% center}.viewer::after{background:linear-gradient(transparent 25%,#000e 75%)}}
+
+/* ---------- final ---------- */
+.final{position:fixed;inset:0;z-index:30;display:none;background:var(--bg);overflow:auto}
+.final.on{display:block;animation:fade .8s var(--ease)}
+.final .hero{position:relative;height:68svh;min-height:360px;overflow:hidden}
+.final .hero img{width:100%;height:100%;object-fit:cover;animation:zoom 20s ease-out both}
+.final .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg))}
+.final .body{position:relative;margin-top:-120px;z-index:1;padding:0 max(5vw,20px) 64px;max-width:820px}
+.final h2{font:400 clamp(40px,8vw,84px)/.96 var(--serif);margin:12px 0 18px;color:var(--gold-hi);text-wrap:balance}
+.final p{color:#b9b8b3;max-width:52ch;margin:0 0 26px}
+.note{color:var(--mute);font-size:13px;min-height:1.5em;margin-top:14px}
+.note a{color:var(--gold)}
+.row[hidden]{display:none}
+.cta[disabled]{opacity:.6;cursor:wait}
+.sent{display:flex;align-items:center;gap:18px;padding:18px 22px;border:1px solid #c8aa6e55;background:#c8aa6e0d;max-width:520px;animation:fade .6s var(--ease)}
+.sent[hidden]{display:none}
+.sent svg{width:48px;height:48px;flex:none;color:var(--gold)}
+.sent circle{stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s var(--ease) forwards}
+.sent path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .55s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sent b{display:block;font:400 24px/1.1 var(--serif);color:var(--gold-hi);margin-bottom:4px}
+.sent span{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<main class="stage">
+  <div class="card" id="card">
+    <div class="inside">
+      <div>
+        <div class="eyebrow" id="inEyebrow">A gift</div>
+        <h1 id="hb">Happy birthday.</h1>
+        <p>This year you pick the present.</p>
+        <p>Any skin for Lux, Ziggs, Kennen, Cho'Gath or Galio. Choose one and it's yours.</p>
+      </div>
+      <div class="sig" id="sig"></div>
+      <button class="cta solid" id="go">Pick your skin
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    </div>
+    <div class="cover">
+      <div class="front">
+        <div class="strips" id="strips"></div>
+        <div class="seal"><b id="seal">✦</b></div>
+        <div class="t">
+          <div class="eyebrow" id="forLine">For you</div>
+          <h2>Happy<br>Birthday</h2>
+          <div class="hint">Tap to open <i></i></div>
+        </div>
+      </div>
+    </div>
+    <button class="opener" id="opener" aria-label="Open the card"></button>
+  </div>
+</main>
+
+<section class="shop" id="shop">
+  <div class="head">
+    <div><div class="eyebrow">Your collection, plus one</div><h2>Pick one.</h2></div>
+    <p id="count"></p>
+  </div>
+  <div class="champs" id="champs" role="toolbar" aria-label="Filter by champion"></div>
+  <div class="grid" id="grid"></div>
+  <p class="legal">Art from Riot Games. Spotlight videos open on YouTube.</p>
+</section>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vName">
+  <img id="vImg" alt="">
+  <button class="back" id="vBack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg>All skins</button>
+  <button class="close" id="vClose" aria-label="Close"><svg viewBox="0 0 14 14" stroke="#fff" stroke-width="1.5"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+  <div class="vtext">
+    <div class="eyebrow" id="vChamp"></div>
+    <h3 id="vName"></h3>
+    <div class="row">
+      <button class="cta solid" id="vPick">Choose this skin</button>
+      <a class="cta" id="vVid" target="_blank" rel="noopener">
+        <svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>Watch spotlight</a>
+    </div>
+  </div>
+</div>
+
+<div class="final" id="final">
+  <div class="hero"><img id="fImg" alt=""></div>
+  <div class="body">
+    <div class="eyebrow">Locked in</div>
+    <h2 id="fName"></h2>
+    <p id="fMsg"></p>
+    <div class="row" id="actions">
+      <button class="cta solid" id="send">Send my pick</button>
+      <button class="cta quiet" id="redo">Change my mind</button>
+    </div>
+    <div class="sent" id="sent" hidden>
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <div><b>Sent.</b><span id="sentMsg"></span></div>
+    </div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<script>
+{
+/* ====== PERSONALISE ====== */
+const FRIEND = "Ugie";        // his name
+const FROM   = "";            // left empty: the card is anonymous
+const EMAIL  = atob("YmFyYWtAcGxheWVyc3RvcnkuYWk=");
+const OWNED  = [];            // skins he already has, e.g. ["Lux_6","Ziggs_14"] — these get hidden
+
+/* Riot Data Dragon 16.23.1. No default skins, chromas, Prestige or Hextech skins (not giftable). */
+const CHAMPS = [
+  {id:"Lux",name:"Lux",skins:[[1,"Sorceress Lux"],[2,"Spellthief Lux"],[3,"Commando Lux"],[4,"Imperial Lux"],[5,"Steel Legion Lux"],[6,"Star Guardian Lux"],[7,"Elementalist Lux"],[8,"Lunar Empress Lux"],[14,"Pajama Guardian Lux"],[15,"Battle Academia Lux"],[17,"Dark Cosmic Lux"],[18,"Cosmic Lux"],[19,"Space Groove Lux"],[29,"Porcelain Lux"],[38,"Soul Fighter Lux"],[42,"Empyrean Lux"],[61,"Faerie Court Lux"],[72,"Panda Pal Lux"]]},
+  {id:"Ziggs",name:"Ziggs",skins:[[1,"Mad Scientist Ziggs"],[2,"Major Ziggs"],[3,"Pool Party Ziggs"],[4,"Snow Day Ziggs"],[5,"Master Arcanist Ziggs"],[6,"Battle Boss Ziggs"],[7,"Odyssey Ziggs"],[14,"Sugar Rush Ziggs"],[24,"BZZZiggs"],[33,"La Ilusión Ziggs"],[43,"Firecracker Ziggs"]]},
+  {id:"Kennen",name:"Kennen",skins:[[1,"Deadly Kennen"],[2,"Swamp Master Kennen"],[3,"Karate Kennen"],[4,"Kennen M.D."],[5,"Arctic Ops Kennen"],[6,"Blood Moon Kennen"],[7,"Super Kennen"],[8,"Infernal Kennen"],[23,"DWG Kennen"],[25,"Astronaut Kennen"]]},
+  {id:"Chogath",name:"Cho'Gath",skins:[[1,"Nightmare Cho'Gath"],[2,"Gentleman Cho'Gath"],[3,"Loch Ness Cho'Gath"],[4,"Jurassic Cho'Gath"],[5,"Battlecast Prime Cho'Gath"],[6,"Prehistoric Cho'Gath"],[7,"Dark Star Cho'Gath"],[14,"Shan Hai Scrolls Cho'Gath"],[23,"Broken Covenant Cho'Gath"],[32,"Toy Terror Cho'Gath"],[41,"Petricite Cho'Gath"]]},
+  {id:"Galio",name:"Galio",skins:[[1,"Enchanted Galio"],[3,"Commando Galio"],[4,"Gatekeeper Galio"],[5,"Debonair Galio"],[6,"Birdio"],[13,"Infernal Galio"],[19,"Dragon Guardian Galio"],[28,"Mythmaker Galio"],[40,"Aegis Frame Galio"],[47,"T1 Galio"]]}
+];
+const CDN = "https://ddragon.leagueoflegends.com/cdn/";
+const IMG = CDN + "img/champion/";
+const ALL = CHAMPS.flatMap(c => c.skins.map(([n,nm]) => ({key:c.id+"_"+n, champ:c.name, name:nm,
+  load:IMG+"loading/"+c.id+"_"+n+".jpg", splash:IMG+"splash/"+c.id+"_"+n+".jpg"}))).filter(s => !OWNED.includes(s.key));
+const vid = s => "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.name + " skin spotlight League of Legends");
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PLAY = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>';
+
+/* ---------- personalise ---------- */
+if (FRIEND){ $("forLine").textContent = "For " + FRIEND; $("hb").textContent = "Happy birthday, " + FRIEND + "."; $("seal").textContent = FRIEND.trim()[0].toUpperCase(); }
+$("sig").textContent = FROM ? "— " + FROM : "";
+$("strips").innerHTML = ["Lux_6","Ziggs_14","Kennen_25","Chogath_32","Galio_28"]
+  .map(k => `<span style="background-image:url('${IMG}loading/${k}.jpg')"></span>`).join("");
+
+/* ---------- sparks ---------- */
+const cv = $("fx"), cx = cv.getContext("2d"); let P = [], raf = 0;
+function fit(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; }
+fit(); addEventListener("resize", fit);
+function sparks(x, y, n){
+  if (reduce) return;
+  for (let i=0;i<n;i++){ const a = -Math.PI/2 + (Math.random()-.5)*Math.PI*1.4, v = 3 + Math.random()*8;
+    P.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, l:90+Math.random()*70, w:Math.random()<.25?2:1, c:Math.random()<.8?"200,170,110":"240,230,210"}); }
+  if (!raf) loop();
+}
+function loop(){
+  const d = devicePixelRatio; cx.clearRect(0,0,cv.width,cv.height);
+  P = P.filter(p => p.l-- > 0);
+  for (const p of P){ const ox = p.x, oy = p.y; p.vy += .12; p.vx *= .98; p.vy *= .985; p.x += p.vx; p.y += p.vy;
+    cx.strokeStyle = `rgba(${p.c},${Math.min(1,p.l/50)})`; cx.lineWidth = p.w*d; cx.beginPath(); cx.moveTo(ox*d,oy*d); cx.lineTo(p.x*d,p.y*d); cx.stroke(); }
+  raf = P.length ? requestAnimationFrame(loop) : 0;
+}
+
+/* ---------- open ---------- */
+$("opener").addEventListener("click", () => {
+  $("card").classList.add("open");
+  const r = $("card").getBoundingClientRect();
+  setTimeout(() => sparks(r.left + r.width/2, r.top + r.height*.55, 140), 500);
+});
+$("go").addEventListener("click", () => {
+  $("shop").classList.add("on"); render();
+  $("shop").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+});
+
+/* ---------- shop ---------- */
+let filter = "All";
+function render(){
+  const tabs = [{id:"All",name:"All"}, ...CHAMPS];
+  $("champs").innerHTML = tabs.map(c => {
+    const n = c.id === "All" ? ALL.length : ALL.filter(s => s.champ === c.name).length;
+    const icon = c.id === "All" ? '<span class="all">✦</span>' : `<img src="${CDN}16.23.1/img/champion/${c.id}.png" alt="">`;
+    return `<button class="chip" data-c="${esc(c.name)}" aria-pressed="${c.name===filter}">${icon}${esc(c.name)} <small>${n}</small></button>`;
+  }).join("");
+  const list = filter === "All" ? ALL : ALL.filter(s => s.champ === filter);
+  $("count").textContent = ALL.length + " skins to choose from. Tap one for the full art, or the play button to see it in game.";
+  $("grid").innerHTML = list.map((s,i) => `<div class="cell" style="animation-delay:${Math.min(i,18)*35}ms">
+    <button class="skin" data-k="${esc(s.key)}"><img loading="lazy" src="${esc(s.load)}" alt="">
+      <span class="lab"><span class="nm">${esc(s.name)}</span><span class="ch">${esc(s.champ)}</span></span><span class="bar"></span></button>
+    <a class="play" href="${esc(vid(s))}" target="_blank" rel="noopener" aria-label="Watch ${esc(s.name)} spotlight">${PLAY}</a></div>`).join("");
+}
+$("champs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b){ filter = b.dataset.c; render(); } });
+
+let cur = null;
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".skin"); if (!b) return;
+  cur = ALL.find(s => s.key === b.dataset.k);
+  $("vImg").src = cur.splash; $("vImg").alt = cur.name;
+  $("vName").textContent = cur.name; $("vChamp").textContent = cur.champ; $("vVid").href = vid(cur);
+  $("viewer").classList.add("on"); document.body.style.overflow = "hidden"; $("vPick").focus();
+  try { history.pushState({skin:1}, ""); pushed = true; } catch(e) {}
+});
+let pushed = false;
+function close(){
+  if (!$("viewer").classList.contains("on")) return;
+  $("viewer").classList.remove("on"); document.body.style.overflow = "";
+  if (pushed) { pushed = false; try { history.back(); } catch(e) {} }
+}
+$("vClose").addEventListener("click", close);
+$("vBack").addEventListener("click", close);
+addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+/* ---------- pick ---------- */
+$("vPick").addEventListener("click", () => {
+  close();
+  $("fImg").src = cur.splash; $("fImg").alt = cur.name; $("fName").textContent = cur.name;
+  $("fMsg").textContent = "Good choice. Send it and it'll be in your collection soon.";
+  $("actions").hidden = false; $("sent").hidden = true; $("note").textContent = "";
+  $("send").disabled = false; $("send").textContent = "Send my pick";
+  $("final").classList.add("on"); $("final").scrollTop = 0; document.body.style.overflow = "hidden";
+  setTimeout(() => sparks(innerWidth/2, innerHeight*.6, 120), 350);
+});
+
+$("send").addEventListener("click", async () => {
+  const who = FRIEND || "Your friend";
+  const b = $("send"); b.disabled = true; b.textContent = "Sending…"; $("note").textContent = "";
+  try {
+    if (!EMAIL) throw new Error("no email set");
+    const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL), {
+      method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify({
+        _subject: "🎁 " + who + " picked " + cur.name,
+        _template: "table",
+        "Skin": cur.name, "Champion": cur.champ, "Picked by": who,
+        "Splash art": cur.splash, "Spotlight video": vid(cur),
+        "Picked at": new Date().toLocaleString()
+      })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "send failed");
+    $("actions").hidden = true; $("sent").hidden = false;
+    $("sentMsg").textContent = (FROM ? FROM + " has your pick: " : "Your pick is in: ") + cur.name + ".";
+    sparks(innerWidth/2, innerHeight*.7, 160);
+    try { localStorage.setItem("bdaySkinPick", cur.key); } catch(e) {}
+  } catch (e) {
+    b.disabled = false; b.textContent = "Try again";
+    const mail = "mailto:" + (EMAIL.includes("@") ? EMAIL : "") + "?subject=" + encodeURIComponent("My birthday skin pick") + "&body=" + encodeURIComponent("I picked " + cur.name + "!");
+    $("note").innerHTML = 'Couldn’t send that. Check your connection and try again, or <a href="' + esc(mail) + '">send it by email</a>.';
+  }
+});
+$("redo").addEventListener("click", () => { $("final").classList.remove("on"); document.body.style.overflow = ""; });
+
+/* phone/browser back button closes the open screen instead of leaving the page */
+addEventListener("popstate", () => { if ($("viewer").classList.contains("on")) { pushed = false; close(); } });
+}
+</script>
+</body>
+</html>
